@@ -25,6 +25,8 @@ WebServer server(80);      // Crear un servidor en el puerto 80
 DHT dht(D4, DHT11);        // Configurar el sensor DHT11 en el pin D4
 ```
 
+<img src="https://github.com/user-attachments/assets/101041e3-fcb0-4798-b351-e8a541a82edf" width=60% height=60%>
+
 # Definición de Funciones
 ## Función handleRoot
 Muestra la página HTML principal en la ruta "/". La página HTML contiene un script JavaScript que, mediante AJAX, solicita datos de temperatura y humedad cada dos segundos y los muestra en la interfaz.
@@ -90,3 +92,10 @@ La función handleRoot devuelve una página HTML con un diseño simple que muest
 * JavaScript (AJAX): Cada dos segundos, envía una solicitud a "/data" para actualizar los valores en pantalla.
 
 Este código HTML permite que los usuarios vean en tiempo real los datos de temperatura y humedad obtenidos por el ESP32, actualizándose sin recargar la página.
+
+# Funcionamiento
+
+<img src="https://github.com/user-attachments/assets/3ce1df0c-b6ba-496c-9729-6925d8e29ea6" width=40% height=40%>
+<img src="https://github.com/user-attachments/assets/89ae7025-0e64-42c4-a8e8-70a7f5ada497" width=40% height=40%>
+
+Se observan las distintas mediciones del DHT11, para acceder a la pagina web, basta con conectarse a la red del ESP32 e ingresar la IP que se imprime en consola.
