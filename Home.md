@@ -1,3 +1,5 @@
+# **WebServer**
+
 Integrantes:
 
 * Garcia Rodríguez Javier Rodrigo
@@ -5,10 +7,10 @@ Integrantes:
 * Montes Arellano Hiram David
 * Zanella Camacho Ana Paula
 
-# Descripción General
+##  Descripción General
 Este proyecto configura un ESP32 como un servidor web autónomo que permite monitorear temperatura y humedad en tiempo real usando un sensor DHT11. Al conectarse a la red del ESP32 y acceder a su IP en un navegador, el usuario puede visualizar datos de temperatura y humedad, que se actualizan automáticamente cada dos segundos.
 
-# Requisitos
+## Requisitos
 Este proyecto utiliza las siguientes bibliotecas:
 
 * WiFi.h, WiFiClient.h: Para la conectividad Wi-Fi del ESP32.
@@ -16,7 +18,7 @@ Este proyecto utiliza las siguientes bibliotecas:
 * ESPmDNS.h: Para permitir el acceso a través de un nombre de dominio local (esp32.local).
 * DHT.h: Para leer los datos del sensor de temperatura y humedad DHT11.
 
-# Configuración de Wi-Fi
+## Configuración de Wi-Fi
 Define las credenciales del punto de acceso de la red Wi-Fi, para que los usuarios se puedan conectar al ESP32.
 
 ```
@@ -24,7 +26,7 @@ const char *ssid = "Esp32-Tilico";
 const char *password = "Tilico123456";
 ```
 
-# Inicialización del Servidor Web
+## Inicialización del Servidor Web
 Se crea un servidor web que escucha en el puerto 80, y se inicializa el sensor DHT en el pin D4.
 
 ```
@@ -34,8 +36,8 @@ DHT dht(D4, DHT11);        // Configurar el sensor DHT11 en el pin D4
 
 <img src="https://github.com/user-attachments/assets/101041e3-fcb0-4798-b351-e8a541a82edf" width=60% height=60%>
 
-# Definición de Funciones
-## Función handleRoot
+## Definición de Funciones
+### Función handleRoot
 Muestra la página HTML principal en la ruta "/". La página HTML contiene un script JavaScript que, mediante AJAX, solicita datos de temperatura y humedad cada dos segundos y los muestra en la interfaz.
 
 ```
@@ -44,7 +46,7 @@ void handleRoot() {
 }
 ```
 
-## Función handleData
+### Función handleData
 Envía los datos de temperatura y humedad en formato JSON cuando el cliente realiza una solicitud a la ruta "/data". Los datos se obtienen de las funciones readDHTTemperature() y readDHTHumidity().
 
 ```
@@ -57,7 +59,7 @@ void handleData() {
 }
 ```
 
-# Loop Principal
+## Loop Principal
 El bucle principal atiende las solicitudes entrantes. La función server.handleClient() verifica si hay peticiones del cliente, como cargar la página principal o solicitar datos.
 
 ```
@@ -67,7 +69,7 @@ void loop(void) {
 }
 ```
 
-# Funciones Auxiliares
+## Funciones Auxiliares
 Las funciones readDHTTemperature y readDHTHumidity leen datos del sensor DHT11 y manejan posibles errores de lectura. Si hay un error (como cuando el sensor está desconectado), se registra en el monitor serie.
 
 ```
@@ -92,7 +94,7 @@ float readDHTHumidity() {
 }
 ```
 
-# HTML y JavaScript Integrado
+## HTML y JavaScript Integrado
 La función handleRoot devuelve una página HTML con un diseño simple que muestra los datos de temperatura y humedad. Incluye un script JavaScript que llama cada dos segundos a la ruta "/data" para actualizar los datos sin recargar la página completa.
 
 * HTML: Estructura la página con elementos para mostrar la temperatura y humedad.
@@ -100,7 +102,7 @@ La función handleRoot devuelve una página HTML con un diseño simple que muest
 
 Este código HTML permite que los usuarios vean en tiempo real los datos de temperatura y humedad obtenidos por el ESP32, actualizándose sin recargar la página.
 
-# Funcionamiento
+## Funcionamiento
 
 <img src="https://github.com/user-attachments/assets/3ce1df0c-b6ba-496c-9729-6925d8e29ea6" width=40% height=40%>
 <img src="https://github.com/user-attachments/assets/89ae7025-0e64-42c4-a8e8-70a7f5ada497" width=40% height=40%>
