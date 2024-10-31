@@ -1,3 +1,10 @@
+Integrantes:
+
+* Garcia Rodríguez Javier Rodrigo
+* Náchez Sánchez Haziel Enrique
+* Montes Arellano Hiram David
+* Zanella Camacho Ana Paula
+
 # Descripción General
 Este proyecto configura un ESP32 como un servidor web autónomo que permite monitorear temperatura y humedad en tiempo real usando un sensor DHT11. Al conectarse a la red del ESP32 y acceder a su IP en un navegador, el usuario puede visualizar datos de temperatura y humedad, que se actualizan automáticamente cada dos segundos.
 
